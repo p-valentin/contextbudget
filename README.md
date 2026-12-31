@@ -1,4 +1,6 @@
 # ContextBudget — Local MCP Server, CLI & Offline LLM Token/Secret Optimizer
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-p-valentin-contextbudget-7536a5dd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-p-valentin-contextbudget-7536a5dd)
+
 
 Estimate exact LLM token costs across **12 models**, auto-redact **14+ secret types** before anything hits an API, and compress source files into **code skeletons** (cutting input tokens **60–80%**) — **100% locally with zero npm dependencies**.
 
