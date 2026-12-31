@@ -1,0 +1,33 @@
+{
+  "name": "contextbudget-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency local MCP server, CLI & offline web app for LLM token cost estimation, secret redaction, code skeleton compression, and context packing.",
+  "type": "module",
+  "main": "src/engine.mjs",
+  "bin": {
+    "contextbudget": "./bin/contextbudget.mjs",
+    "contextbudget-mcp": "./bin/contextbudget-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node bin/contextbudget-mcp.mjs",
+    "test": "node tests/run-tests.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "tokens",
+    "claude-code",
+    "cursor",
+    "secret-scanner",
+    "code-compression",
+    "context-packing",
+    "offline"
+  ],
+  "author": "Valentin Pirva",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
