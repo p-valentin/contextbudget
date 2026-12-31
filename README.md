@@ -51,6 +51,9 @@ node bin/contextbudget.mjs pack ./src --max-tokens 32000 --compress auto --forma
 
 ---
 
+## Free Starter Pack (€0+ Pay What You Want)
+Grab 5 ready-to-drop `CLAUDE.md` / `AGENTS.md` / `.cursorrules` templates + the local MCP server in one ZIP (€0+): https://valivali.gumroad.com/l/ai-token-starter
+
 ## Optional Pro Kit (€15 One-Time)
 - Standalone Offline Pro Web App (`ContextBudget-Pro-Offline.html`) with unlimited multi-file repo packing & CSV cost audits
 - **12 production token-saving `CLAUDE.md` / `AGENTS.md` / `.cursorrules` templates** (TypeScript, Python/FastAPI, Rust, C++/Embedded, Go, React, Monorepo, Security Audit, Low-Token Code Review)
