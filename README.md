@@ -1,6 +1,6 @@
 # ContextBudget — Local MCP Server, CLI & Offline LLM Token/Secret Optimizer
 
-Estimate exact LLM token costs across **12 models**, auto-redact **14+ secret types** before anything hits an API, and compress source files into **code skeletons** (cutting input tokens **60–80%**) — **100% locally with zero npm dependencies**.
+Estimate exact LLM token costs across **12 models**, auto-redact **19 secret types** before anything hits an API, and compress source files into **code skeletons** (cutting input tokens **60–80%**) — **100% locally with zero npm dependencies**.
 
 - **Live Offline Web App (zero install):** https://p-valentin.github.io/contextbudget/
 - **ContextBudget Pro Kit (€15 one-time, optional):** https://valivali.gumroad.com/l/contextbudget

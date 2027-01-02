@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code &amp; Cursor Token Cost Calculator (2027) — Cut LLM Context Costs 60–80% | ContextBudget</title>
+  <meta name="description" content="Free 100% offline token cost calculator for Claude Sonnet 4.5, Claude Opus 4.5, GPT-5, Gemini 2.5 &amp; DeepSeek. Redact 19 secret types and compress code skeletons 60–80% via browser or local MCP server." />
+  <link rel="canonical" href="https://p-valentin.github.io/contextbudget/claude-code-token-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ContextBudget — Claude Code & Cursor Token Cost Calculator",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Linux, macOS, Windows (Node.js 18+ MCP Server)",
+        "url": "https://p-valentin.github.io/contextbudget/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR",
+            "name": "Free Offline Web App & Local MCP Server"
+          },
+          {
+            "@type": "Offer",
+            "price": "15",
+            "priceCurrency": "EUR",
+            "name": "ContextBudget Pro Kit (Batch Skeleton Compression, CSV Audits & 12 CLAUDE.md/.cursorrules Templates)"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does Claude Sonnet 4.5 cost per 100k tokens in Claude Code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At $3.00 per 1M input tokens ($0.30/1M cached) and $15.00 per 1M output tokens, a 100,000-token uncached context window costs $0.30 per turn on input alone, plus $0.0225 for a 1,500-token reply. Compressing non-target files into code skeletons cuts input tokens by 60–80%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I reduce Claude Code and Cursor token usage without losing code quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use three techniques together: (1) compress supporting files into code skeletons that preserve imports, types, classes, and function signatures while collapsing bodies (60–80% fewer tokens); (2) keep a concise CLAUDE.md or .cursorrules file; and (3) maximize prompt caching by keeping stable repo context at the top of the prompt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ContextBudget upload my source code or .env files to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both the browser calculator and the zero-dependency Node.js MCP server run 100% locally with zero telemetry and zero network uploads. You can even disconnect from the internet after loading the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What secrets does ContextBudget redact automatically before prompting an LLM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ContextBudget scans and replaces 19 secret patterns locally: PEM private keys, Anthropic/OpenAI/Google API keys, AWS Access Keys, GitHub tokens & fine-grained PATs, GitLab tokens, Stripe keys, Slack tokens, Twilio, SendGrid, Mailgun, Telegram & Discord bot tokens, JWTs, database connection URIs, Bearer headers, and .env secret assignments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I connect ContextBudget to Claude Code or Cursor as an MCP server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clone github.com/p-valentin/contextbudget (no npm install required, Node 18+ only) and add bin/contextbudget-mcp.mjs to your .mcp.json or ~/.cursor/mcp.json. Four local MCP tools become available: estimate_tokens_and_cost, redact_secrets, compress_code_skeleton, and pack_context."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#090d16; --card:#111827; --border:#1f2937; --accent:#10b981; --accent2:#6366f1; --text:#f3f4f6; --muted:#9ca3af; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:28px 18px 64px; }
+    .pill { display:inline-block; background:#064e3b; color:#6ee7b7; border:1px solid #047857; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; margin-bottom:10px; }
+    h1 { margin:6px 0 12px; font-size:1.95rem; line-height:1.2; letter-spacing:-0.02em; }
+    h2 { margin:0 0 10px; font-size:1.2rem; }
+    h3 { margin:16px 0 6px; font-size:1rem; color:#d1fae5; }
+    p { color:#d1d5db; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:18px 0; }
+    .btn { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#042f2e; font-weight:700; font-size:0.9rem; padding:10px 16px; border-radius:8px; text-decoration:none; margin:6px 8px 6px 0; }
+    .btn.sec { background:#1f2937; color:#e5e7eb; border:1px solid #374151; }
+    .btn.pro { background:var(--accent2); color:#fff; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:8px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #1f2937; }
+    th { color:var(--muted); font-size:0.76rem; text-transform:uppercase; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
+    pre { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:0.82rem; color:#e5e7eb; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86em; color:#a7f3d0; }
+    .pro-banner { background:linear-gradient(135deg,#1e1b4b,#064e3b); border:1px solid #4f46e5; border-radius:14px; padding:20px; margin:20px 0; }
+    a { color:#6ee7b7; }
+    footer { margin-top:36px; border-top:1px solid var(--border); padding-top:16px; color:var(--muted); font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin-top:0"><a href="../">&larr; Open Live Offline Token Calculator</a></p>
+  <span class="pill">100% Local &amp; Offline &middot; Zero Telemetry &middot; Zero-Dependency MCP Server</span>
+  <h1>Claude Code &amp; Cursor Token Cost Calculator (2027)</h1>
+  <p>Stop burning $5–$20/day on bloated context windows. <strong>ContextBudget</strong> calculates exact token costs across <strong>12 frontier LLMs</strong>, auto-redacts <strong>19 secret patterns</strong> before anything leaves your machine, and compresses source files into <strong>code skeletons</strong> that cut input tokens by <strong>60–80%</strong>.</p>
+  <p>
+    <a class="btn" href="../">Launch Free Offline Calculator</a>
+    <a class="btn sec" href="https://valivali.gumroad.com/l/ai-token-starter" target="_blank" rel="noopener">Free Starter Pack (&euro;0+ PWYW)</a>
+    <a class="btn pro" href="https://valivali.gumroad.com/l/contextbudget" target="_blank" rel="noopener">ContextBudget Pro Kit (&euro;15)</a>
+  </p>
+
+  <div class="card">
+    <h2>2027 LLM Token Cost &amp; Context Window Reference (12 Models)</h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin-top:0">All rates in USD per 1M tokens. Prompt caching reduces repeated repo context by up to 90% on Anthropic and OpenAI models.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Provider</th>
+            <th class="num">Context</th>
+            <th class="num">Input / 1M</th>
+            <th class="num">Cached In / 1M</th>
+            <th class="num">Output / 1M</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Claude Sonnet 4.5</strong></td><td>Anthropic</td><td class="num">200K</td><td class="num">$3.00</td><td class="num">$0.30</td><td class="num">$15.00</td></tr>
+          <tr><td><strong>Claude Opus 4.5</strong></td><td>Anthropic</td><td class="num">200K</td><td class="num">$15.00</td><td class="num">$1.50</td><td class="num">$75.00</td></tr>
+          <tr><td><strong>Claude Haiku 4.5</strong></td><td>Anthropic</td><td class="num">200K</td><td class="num">$0.80</td><td class="num">$0.08</td><td class="num">$4.00</td></tr>
+          <tr><td><strong>GPT-5</strong></td><td>OpenAI</td><td class="num">400K</td><td class="num">$1.25</td><td class="num">$0.125</td><td class="num">$10.00</td></tr>
+          <tr><td><strong>GPT-4.1</strong></td><td>OpenAI</td><td class="num">1.05M</td><td class="num">$2.00</td><td class="num">$0.50</td><td class="num">$8.00</td></tr>
+          <tr><td><strong>GPT-4o</strong></td><td>OpenAI</td><td class="num">128K</td><td class="num">$2.50</td><td class="num">$1.25</td><td class="num">$10.00</td></tr>
+          <tr><td><strong>OpenAI o3</strong></td><td>OpenAI</td><td class="num">200K</td><td class="num">$2.00</td><td class="num">$0.50</td><td class="num">$8.00</td></tr>
+          <tr><td><strong>Gemini 2.5 Pro</strong></td><td>Google</td><td class="num">1.05M</td><td class="num">$1.25</td><td class="num">$0.31</td><td class="num">$10.00</td></tr>
+          <tr><td><strong>Gemini 2.5 Flash</strong></td><td>Google</td><td class="num">1.05M</td><td class="num">$0.15</td><td class="num">$0.0375</td><td class="num">$0.60</td></tr>
+          <tr><td><strong>DeepSeek V3</strong></td><td>DeepSeek</td><td class="num">128K</td><td class="num">$0.27</td><td class="num">$0.07</td><td class="num">$1.10</td></tr>
+          <tr><td><strong>DeepSeek R1</strong></td><td>DeepSeek</td><td class="num">128K</td><td class="num">$0.55</td><td class="num">$0.14</td><td class="num">$2.19</td></tr>
+          <tr><td><strong>Llama 3.3 70B</strong></td><td>Meta/Groq</td><td class="num">128K</td><td class="num">$0.59</td><td class="num">$0.59</td><td class="num">$0.79</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3 Ways Developers Cut Claude Code &amp; Cursor Token Bills by 60–80%</h2>
+    <ol>
+      <li><strong>Compress supporting files into code skeletons:</strong> Keep full source code only for the file you are editing; collapse helper modules to exports, types, class declarations, and function signatures (JS/TS, Python, Rust, Go, C/C++, Java).</li>
+      <li><strong>Redact secrets before packing context:</strong> Strip 19 secret classes locally (Anthropic, OpenAI, AWS, GitHub, GitLab, Stripe, Slack, Google, Twilio, SendGrid, Mailgun, Telegram, Discord, JWTs, PEM keys, DB URIs, and <code>.env</code> assignments) with zero cloud uploads.</li>
+      <li><strong>Enforce a hard token budget via local MCP:</strong> Use <code>pack_context</code> to automatically walk a directory, skip <code>node_modules</code>/lockfiles/binaries, redact secrets, and auto-skeletonize files to fit under your exact token limit.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Add ContextBudget to Claude Code or Cursor (Local MCP Server)</h2>
+    <p style="font-size:0.88rem;margin-top:0">Requires Node.js 18+ with <strong>zero npm dependencies</strong>. Add to <code>.mcp.json</code> (Claude Code) or <code>~/.cursor/mcp.json</code> (Cursor):</p>
+    <pre>{
+  "mcpServers": {
+    "contextbudget": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/contextbudget/bin/contextbudget-mcp.mjs"]
+    }
+  }
+}</pre>
+    <p style="font-size:0.86rem;margin-bottom:0">Source code (MIT): <a href="https://github.com/p-valentin/contextbudget" target="_blank" rel="noopener">github.com/p-valentin/contextbudget</a></p>
+  </div>
+
+  <div class="pro-banner">
+    <h2>Want Ready-to-Drop Token-Saving Rules &amp; Batch Compression?</h2>
+    <p style="margin:6px 0 12px;color:#d1fae5">
+      Start free with our <strong>&euro;0+ Pay-What-You-Want AI Token Starter Pack</strong> (5 <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursorrules</code> templates + local MCP server), or unlock the <strong>ContextBudget Pro Kit (&euro;15 one-time)</strong> for unlimited multi-file skeleton compression, Cost Audit CSV exports, Standalone Offline HTML Pro app, and 12 stack-specific templates.
+    </p>
+    <a class="btn sec" href="https://valivali.gumroad.com/l/ai-token-starter" target="_blank" rel="noopener">Download Free Starter Pack (&euro;0+)</a>
+    <a class="btn" href="https://valivali.gumroad.com/l/contextbudget" target="_blank" rel="noopener">Get ContextBudget Pro (&euro;15)</a>
+    <a class="btn pro" href="https://valivali.gumroad.com/l/indie-toolkit-bundle" target="_blank" rel="noopener">All 4 Indie Pro Tools Bundle (&euro;29)</a>
+  </div>
+
+  <div class="card">
+    <h2>Frequently Asked Questions</h2>
+    <h3>How much does Claude Sonnet 4.5 cost per 100k tokens in Claude Code?</h3>
+    <p>At $3.00 per 1M uncached input tokens ($0.30/1M cached) and $15.00 per 1M output tokens, a 100,000-token uncached prompt costs $0.30 on input alone plus $0.0225 for a 1,500-token reply. Skeleton compression reduces repeated reference files by 60–80%.</p>
+
+    <h3>Does ContextBudget send my source code or API keys to any server?</h3>
+    <p>No. The web calculator executes 100% client-side in your browser, and the CLI/MCP server runs locally in Node.js with zero external dependencies and zero telemetry.</p>
+
+    <h3>What secret types are detected and redacted?</h3>
+    <p>19 patterns: PEM private keys, Anthropic, OpenAI, AWS, GitHub (classic &amp; fine-grained PAT), GitLab, Stripe, Slack, Google, Twilio, SendGrid, Mailgun, Telegram, Discord, JWTs, database connection URIs, Bearer headers, and <code>.env</code> secret assignments.</p>
+  </div>
+
+  <footer>
+    <span><a href="../">&larr; ContextBudget Offline Calculator</a> &middot; MIT Open Source</span>
+    <span>More offline tools: <a href="https://p-valentin.github.io/obsidian-vaultexport/">VaultExport</a> &middot; <a href="https://p-valentin.github.io/invoicebox/">InvoiceBox</a> &middot; <a href="https://p-valentin.github.io/erechnung-2027/">E-Rechnung 2027</a></span>
+  </footer>
+</div>
+</body>
+</html>
